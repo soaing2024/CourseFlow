@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本地私钥
+_local_key.py
+config.json
+
+# 打包产物
+dist/
+build/
+*.spec
+
+# 浏览器调试配置
+.edge-profile/
+edge-profile/
+
+# 运行时
+*.log
+docs/_test.png
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

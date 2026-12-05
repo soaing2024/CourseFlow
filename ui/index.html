@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课流</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="bg-base"></div>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">流</div>
+      <div class="brand-text"><div class="brand-name">课流</div></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <span class="nav-glow" id="nav-glow"></span>
+      <button class="nav-item is-active" data-view="home">
+        <svg viewBox="0 0 24 24"><path d="M4 12.5 12 5l8 7.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span>概览</span>
+      </button>
+      <button class="nav-item" data-view="console">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>
+        <span>主控台</span>
+        <em class="nav-badge" id="nav-badge">·</em>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 2.6 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9.5 4.1a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.4 11a2 2 0 1 1 0 4z"/></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="side-spacer"></div>
+
+    <div class="side-foot">
+      <div class="side-state">
+        <span class="dot" id="side-dot"></span>
+        <span id="side-state">空闲</span>
+      </div>
+      <div class="side-sub" id="side-sub">未连接</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-title"><h1 id="tb-title">概览</h1></div>
+      <div class="tb-actions">
+        <div class="chip"><span>课程页</span><b id="chip-pages">0</b></div>
+        <div class="chip"><span>运行</span><b id="chip-uptime">00:00</b></div>
+        <button class="btn btn-ghost" id="btn-scan">扫描页面</button>
+        <div class="winctl">
+          <button class="wc" data-win="min" title="最小化">
+            <svg viewBox="0 0 12 12"><path d="M2.5 6h7"/></svg>
+          </button>
+          <button class="wc" data-win="max" title="最大化">
+            <svg viewBox="0 0 12 12"><rect x="2.6" y="2.6" width="6.8" height="6.8" rx="1.2"/></svg>
+          </button>
+          <button class="wc wc-close" data-win="close" title="关闭">
+            <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- --------------------------- 概览：启动屏 --------------------------- -->
+    <section class="view is-active" id="view-home">
+      <div class="launch" id="launch">
+        <button class="launch-btn" id="btn-launch">开始</button>
+      </div>
+    </section>
+
+    <!-- ------------------------------ 主控台 ------------------------------ -->
+    <section class="view" id="view-console">
+      <div class="console-actions">
+        <button class="btn btn-primary" id="btn-all-start">开始托管</button>
+        <button class="btn btn-ghost" id="btn-all-pause">暂停</button>
+        <button class="btn btn-ghost" id="btn-skip">跳过本节</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="btn-rebind">重新绑定</button>
+      </div>
+
+      <article class="lane glass-card">
+        <div class="lane-head">
+          <div class="lane-name"><span class="tag">LIVE</span>当前通道</div>
+          <div class="lane-tools">
+            <button class="mini-btn" data-act="toggle">开始/暂停</button>
+            <button class="mini-btn" data-act="skip">跳过</button>
+          </div>
+        </div>
+
+        <div class="lane-status">
+          <span class="dot" data-dot="A"></span>
+          <span class="lane-state" data-state="A">待机</span>
+          <span class="lane-pill" data-pill="A">空闲</span>
+          <span class="lane-time" data-time="A">0:00 / 0:00</span>
+        </div>
+        <div class="lane-sub" data-sub="A">未绑定</div>
+        <div class="bar"><i data-bar="A" style="width:0%"></i></div>
+        <div class="lane-meta" data-meta="A">章节 — · 已跳 0 · 弹题 0 · 测验 0</div>
+      </article>
+
+      <article class="glass-card logcard">
+        <div class="lane-head">
+          <div class="lane-name">日志</div>
+          <div class="lane-tools"><span class="lane-pill" data-pill2="A">空闲</span></div>
+        </div>
+        <div class="log" data-log="A"><div class="lg dim"><span class="m">等待日志…</span></div></div>
+      </article>
+    </section>
+
+    <!-- ------------------------------- 设置 ------------------------------- -->
+    <section class="view" id="view-settings">
+      <div class="settings">
+        <section class="glass-card set-card">
+          <h3>播放</h3>
+          <div class="row">
+            <div class="row-k"><b>倍速</b></div>
+            <div class="speed-ctl">
+              <div class="seg" id="seg-speed">
+                <button data-speed="1">1×</button>
+                <button data-speed="2" class="on">2×</button>
+                <button data-speed="4">4×</button>
+                <button data-speed="8">8×</button>
+                <button data-speed="16">16×</button>
+              </div>
+              <div class="num-wrap">
+                <input class="num" id="speed-input" type="number" min="1" max="16" step="0.5" value="2">
+                <span>×</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-k"><b>自动静音</b></div>
+            <button class="switch" id="sw-mute" aria-pressed="true"><i></i></button>
+          </div>
+          <div class="row">
+            <div class="row-k"><b>安全模式</b></div>
+            <button class="switch" id="sw-auto" aria-pressed="false"><i></i></button>
+          </div>
+        </section>
+
+        <section class="glass-card set-card">
+          <h3>外观</h3>
+          <div class="row">
+            <div class="row-k"><b>亮暗</b></div>
+            <div class="seg" id="seg-theme">
+              <button data-theme="dark" class="on">深色</button>
+              <button data-theme="light">浅色</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-k"><b>动效</b></div>
+            <button class="switch" id="sw-anim" aria-pressed="true"><i></i></button>
+          </div>
+        </section>
+        <section class="glass-card set-card wide">
+          <h3>节奏</h3>
+          <div class="sliders">
+            <div class="slider-row">
+              <div class="sl-k"><b>轮询</b><span id="v-poll">0.4s</span></div>
+              <input type="range" id="p-poll" min="0.2" max="2" step="0.1" value="0.4">
+            </div>
+            <div class="slider-row">
+              <div class="sl-k"><b>跳节冷却</b><span id="v-cooldown">0.5s</span></div>
+              <input type="range" id="p-cooldown" min="0" max="5" step="0.1" value="0.5">
+            </div>
+            <div class="slider-row">
+              <div class="sl-k"><b>看门狗</b><span id="v-stall">60s</span></div>
+              <input type="range" id="p-stall" min="20" max="300" step="10" value="60">
+            </div>
+            <div class="slider-row">
+              <div class="sl-k"><b>空页宽限</b><span id="v-load">20s</span></div>
+              <input type="range" id="p-load" min="5" max="60" step="1" value="20">
+            </div>
+            <div class="slider-row">
+              <div class="sl-k"><b>文档任务等待</b><span id="v-unsupported">120s</span></div>
+              <input type="range" id="p-unsupported" min="30" max="600" step="30" value="120">
+            </div>
+          </div>
+        </section>
+
+
+        <section class="glass-card set-card wide">
+          <h3>运行</h3>
+          <div class="grid-2">
+            <div class="kv"><span>模型</span><b id="set-model">deepseek-flash</b></div>
+            <div class="kv"><span>线路</span><b id="set-route">公网2 → 公网1</b></div>
+            <div class="kv"><span>截图切段</span><b id="set-slice">1600px</b></div>
+            <div class="kv"><span>跳过判断</span><b id="set-cleared">任务点级</b></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

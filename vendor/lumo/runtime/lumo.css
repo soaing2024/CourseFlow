@@ -1,0 +1,634 @@
+/*!
+ * Lumo design system
+ * ---------------------------------------------------------------------------
+ * Tokens come from Python (theme.py) as :root custom properties.  Everything
+ * below is plain CSS on purpose: it stays hackable, and anything you can do on
+ * the web you can do here.
+ */
+
+/* ------------------------------------------------------------------ reset */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  --lumo-t-fast: 120ms;
+  --lumo-t: 200ms;
+  --lumo-t-slow: 340ms;
+  --lumo-ease: cubic-bezier(.22, 1, .36, 1);
+  --lumo-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --lumo-space: calc(4px * var(--lumo-scale, 1));
+  --lumo-titlebar-h: 44px;
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--lumo-font);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--lumo-text);
+  background: var(--lumo-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+/* Text the user may want to copy opts back in explicitly. */
+.lumo-selectable,
+.lumo-code,
+pre,
+input,
+textarea { -webkit-user-select: text; user-select: text; }
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 600; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: var(--lumo-accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code, kbd, pre { font-family: var(--lumo-mono); font-size: .92em; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+::selection { background: color-mix(in srgb, var(--lumo-accent) 34%, transparent); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lumo-accent) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: var(--lumo-radius-sm);
+}
+
+/* ------------------------------------------------------------- scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--lumo-surface-3);
+  border: 3px solid transparent;
+  border-radius: 99px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--lumo-line-strong); background-clip: padding-box; }
+
+/* -------------------------------------------------------------- type scale */
+.lumo-display { font-size: clamp(30px, 4.6vw, 46px); font-weight: 640; letter-spacing: -.035em; line-height: 1.06; }
+.lumo-h1 { font-size: 27px; font-weight: 620; letter-spacing: -.028em; line-height: 1.15; }
+.lumo-h2 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.lumo-h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.012em; }
+.lumo-text { font-size: 14px; }
+.lumo-small { font-size: 12.5px; }
+.lumo-muted { color: var(--lumo-text-2); }
+.lumo-dim { color: var(--lumo-text-3); }
+.lumo-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--lumo-text-3);
+}
+.lumo-accent-text {
+  background: linear-gradient(96deg, var(--lumo-accent), var(--lumo-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------- layout */
+.lumo-row { display: flex; align-items: center; gap: calc(10px * var(--lumo-scale)); }
+.lumo-col { display: flex; flex-direction: column; gap: calc(10px * var(--lumo-scale)); }
+.lumo-stack > * + * { margin-top: calc(14px * var(--lumo-scale)); }
+.lumo-between { justify-content: space-between; }
+.lumo-center { display: grid; place-items: center; }
+.lumo-fill { flex: 1 1 auto; min-width: 0; }
+.lumo-wrap { flex-wrap: wrap; }
+.lumo-grid { display: grid; gap: calc(14px * var(--lumo-scale)); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.lumo-page { padding: calc(26px * var(--lumo-scale)) calc(30px * var(--lumo-scale)); }
+.lumo-page-narrow { max-width: 880px; margin: 0 auto; }
+.lumo-divider { height: 1px; background: var(--lumo-line); border: 0; margin: calc(14px * var(--lumo-scale)) 0; }
+
+/* -------------------------------------------------------------- surfaces */
+.lumo-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--lumo-scale));
+  background: var(--lumo-surface);
+  border: 1px solid var(--lumo-line);
+  border-radius: var(--lumo-radius);
+  padding: calc(18px * var(--lumo-scale)) calc(20px * var(--lumo-scale));
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.lumo-card h3 { margin: 0; }
+.lumo-card p { color: var(--lumo-text-2); font-size: 13px; }
+
+.lumo-panel {
+  background: var(--lumo-canvas-2);
+  border: 1px solid var(--lumo-line);
+  border-radius: var(--lumo-radius-lg);
+  box-shadow: var(--lumo-shadow);
+}
+
+.lumo-glass {
+  background: color-mix(in srgb, var(--lumo-canvas-2) 62%, transparent);
+  backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--lumo-line);
+  border-radius: var(--lumo-radius);
+}
+
+/* Scrim that keeps text legible when the window itself is translucent. */
+.lumo-scrim { position: fixed; inset: 0; background: var(--lumo-scrim); z-index: -1; }
+
+/* --------------------------------------------------------------- buttons */
+.lumo-btn {
+  --btn-bg: var(--lumo-surface-2);
+  --btn-fg: var(--lumo-text);
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  font: 500 13px/1 var(--lumo-font);
+  letter-spacing: .01em;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--lumo-line);
+  border-radius: calc(var(--lumo-radius) - 6px);
+  cursor: default;
+  transition: background var(--lumo-t-fast) var(--lumo-ease),
+              transform var(--lumo-t-fast) var(--lumo-ease),
+              border-color var(--lumo-t-fast) var(--lumo-ease),
+              box-shadow var(--lumo-t) var(--lumo-ease);
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.lumo-btn:hover { background: var(--lumo-surface-3); border-color: var(--lumo-line-strong); }
+.lumo-btn:active { transform: scale(.972); }
+.lumo-btn:disabled,
+.lumo-btn[aria-disabled="true"] { opacity: .42; pointer-events: none; }
+
+.lumo-btn-primary {
+  --btn-bg: var(--lumo-accent);
+  --btn-fg: #04231f;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--lumo-accent) 28%, transparent);
+}
+.lumo-btn-primary:hover {
+  background: color-mix(in srgb, var(--lumo-accent) 88%, white);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--lumo-accent) 38%, transparent);
+}
+
+.lumo-btn-ghost { --btn-bg: transparent; border-color: transparent; color: var(--lumo-text-2); }
+.lumo-btn-ghost:hover { background: var(--lumo-surface-2); color: var(--lumo-text); border-color: transparent; }
+
+.lumo-btn-danger { --btn-bg: color-mix(in srgb, #e5484d 18%, transparent); color: #ff9ea2; border-color: color-mix(in srgb, #e5484d 32%, transparent); }
+.lumo-btn-danger:hover { background: color-mix(in srgb, #e5484d 30%, transparent); color: #fff; }
+
+.lumo-btn-lg { height: 42px; padding: 0 20px; font-size: 14px; border-radius: var(--lumo-radius-sm); }
+.lumo-btn-sm { height: 27px; padding: 0 10px; font-size: 12px; }
+.lumo-btn-icon { width: 34px; padding: 0; }
+
+/* ----------------------------------------------------------------- forms */
+.lumo-field { display: flex; flex-direction: column; gap: 7px; }
+.lumo-input,
+.lumo-textarea,
+.lumo-select {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 11px;
+  font: 400 13.5px/1.5 var(--lumo-font);
+  color: var(--lumo-text);
+  background: var(--lumo-surface);
+  border: 1px solid var(--lumo-line);
+  border-radius: calc(var(--lumo-radius) - 6px);
+  transition: border-color var(--lumo-t-fast) var(--lumo-ease),
+              background var(--lumo-t-fast) var(--lumo-ease),
+              box-shadow var(--lumo-t) var(--lumo-ease);
+}
+.lumo-input::placeholder,
+.lumo-textarea::placeholder { color: var(--lumo-text-3); }
+.lumo-input:hover,
+.lumo-textarea:hover,
+.lumo-select:hover { border-color: var(--lumo-line-strong); }
+.lumo-input:focus,
+.lumo-textarea:focus,
+.lumo-select:focus {
+  border-color: color-mix(in srgb, var(--lumo-accent) 62%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lumo-accent) 16%, transparent);
+  background: var(--lumo-canvas-2);
+  outline: none;
+}
+.lumo-textarea { min-height: 92px; resize: vertical; }
+.lumo-select { appearance: none; padding-right: 30px; background-image: none; }
+
+.lumo-switch {
+  position: relative;
+  width: 40px;
+  height: 23px;
+  flex: 0 0 auto;
+  border-radius: 99px;
+  background: var(--lumo-surface-3);
+  border: 1px solid var(--lumo-line);
+  transition: background var(--lumo-t) var(--lumo-ease), border-color var(--lumo-t) var(--lumo-ease);
+   appearance: none;
+  -webkit-appearance: none;
+  cursor: default;
+}
+.lumo-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--lumo-text-2);
+  transition: transform var(--lumo-t) var(--lumo-ease-spring), background var(--lumo-t) var(--lumo-ease);
+}
+.lumo-switch:checked { background: var(--lumo-accent); border-color: transparent; }
+.lumo-switch:checked::after { transform: translateX(17px); background: #04231f; }
+
+.lumo-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+}
+.lumo-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--lumo-surface-3);
+}
+.lumo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--lumo-accent);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--lumo-accent) 50%, transparent);
+  transition: transform var(--lumo-t-fast) var(--lumo-ease);
+}
+.lumo-slider:active::-webkit-slider-thumb { transform: scale(1.18); }
+
+.lumo-segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--lumo-surface);
+  border: 1px solid var(--lumo-line);
+  border-radius: calc(var(--lumo-radius) - 4px);
+}
+.lumo-segmented > * {
+  border: 0;
+  background: transparent;
+  color: var(--lumo-text-2);
+  font: 500 12.5px/1 var(--lumo-font);
+  padding: 7px 13px;
+  border-radius: calc(var(--lumo-radius) - 8px);
+  transition: background var(--lumo-t) var(--lumo-ease), color var(--lumo-t) var(--lumo-ease);
+  cursor: default;
+}
+.lumo-segmented > .is-on { background: var(--lumo-surface-3); color: var(--lumo-text); }
+
+/* -------------------------------------------------------------- navigation */
+.lumo-nav { display: flex; gap: 3px; }
+.lumo-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: calc(var(--lumo-radius) - 7px);
+  color: var(--lumo-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  background: transparent;
+  cursor: default;
+  transition: background var(--lumo-t-fast) var(--lumo-ease), color var(--lumo-t-fast) var(--lumo-ease);
+}
+.lumo-nav-item:hover { background: var(--lumo-surface-2); color: var(--lumo-text); }
+.lumo-nav-item.is-on { background: var(--lumo-surface-3); color: var(--lumo-text); }
+.lumo-nav-item.is-on::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--lumo-accent);
+  margin-left: -8px;
+}
+
+/* --------------------------------------------------------------- feedback */
+.lumo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--lumo-text-2);
+  background: var(--lumo-surface-2);
+  border: 1px solid var(--lumo-line);
+  border-radius: 99px;
+}
+.lumo-badge-accent { color: #04231f; background: var(--lumo-accent); border-color: transparent; }
+
+.lumo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lumo-accent); }
+.lumo-dot-pulse { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lumo-accent) 60%, transparent); animation: lumo-pulse 2s infinite; }
+@keyframes lumo-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lumo-accent) 55%, transparent); }
+  70% { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.lumo-progress { height: 5px; border-radius: 99px; background: var(--lumo-surface-3); overflow: hidden; }
+.lumo-progress > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--lumo-accent), var(--lumo-accent-2));
+  transition: width var(--lumo-t-slow) var(--lumo-ease);
+}
+
+.lumo-spinner {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 1.6px solid var(--lumo-surface-3);
+  border-top-color: var(--lumo-accent);
+  animation: lumo-spin .72s linear infinite;
+}
+@keyframes lumo-spin { to { transform: rotate(360deg); } }
+
+.lumo-skeleton {
+  border-radius: var(--lumo-radius-sm);
+  background: linear-gradient(100deg, var(--lumo-surface) 30%, var(--lumo-surface-3) 50%, var(--lumo-surface) 70%);
+  background-size: 220% 100%;
+  animation: lumo-shimmer 1.35s var(--lumo-ease) infinite;
+}
+@keyframes lumo-shimmer { to { background-position: -220% 0; } }
+
+/* ------------------------------------------------------------------ toast */
+.lumo-toasts {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 2147483200;
+  pointer-events: none;
+}
+.lumo-toast {
+  min-width: 190px;
+  max-width: 340px;
+  padding: 11px 15px;
+  font-size: 13px;
+  color: var(--lumo-text);
+  background: color-mix(in srgb, var(--lumo-canvas-2) 86%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--lumo-line-strong);
+  border-radius: var(--lumo-radius-sm);
+  box-shadow: var(--lumo-shadow);
+}
+.lumo-toast-success { border-color: color-mix(in srgb, var(--lumo-accent) 46%, transparent); }
+.lumo-toast-error { border-color: color-mix(in srgb, #e5484d 52%, transparent); }
+
+/* ------------------------------------------------------------------ modal */
+.lumo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483100;
+  background: color-mix(in srgb, #000 46%, transparent);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+}
+.lumo-modal {
+  width: min(460px, calc(100vw - 56px));
+  padding: 22px;
+  background: var(--lumo-canvas-2);
+  border: 1px solid var(--lumo-line-strong);
+  border-radius: var(--lumo-radius-lg);
+  box-shadow: var(--lumo-shadow);
+}
+
+/* ------------------------------------------------------------------ lists */
+.lumo-list { display: flex; flex-direction: column; }
+.lumo-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--lumo-line);
+  transition: background var(--lumo-t-fast) var(--lumo-ease);
+  border-radius: var(--lumo-radius-sm);
+}
+.lumo-list-item:last-child { border-bottom: 0; }
+.lumo-list-item:hover { background: var(--lumo-surface); }
+
+.lumo-kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 6px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--lumo-text-2);
+  background: var(--lumo-surface-2);
+  border: 1px solid var(--lumo-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+/* ------------------------------------------------------- welcome / hero */
+.lumo-hero {
+  min-height: calc(100vh - var(--lumo-titlebar-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px;
+  text-align: center;
+  background:
+    radial-gradient(720px 420px at 18% -8%, color-mix(in srgb, var(--lumo-accent) 16%, transparent), transparent 62%),
+    radial-gradient(680px 420px at 92% 12%, color-mix(in srgb, var(--lumo-accent-2) 18%, transparent), transparent 60%);
+}
+.lumo-hero-badge {
+  font: 600 11px/1 var(--lumo-mono);
+  letter-spacing: .16em;
+  color: var(--lumo-accent);
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--lumo-accent) 30%, transparent);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--lumo-accent) 8%, transparent);
+}
+.lumo-hero-title {
+  font-size: clamp(34px, 5.4vw, 58px);
+  font-weight: 660;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+  background: linear-gradient(180deg, var(--lumo-text), color-mix(in srgb, var(--lumo-text) 55%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lumo-hero-sub { color: var(--lumo-text-2); font-size: 15px; }
+.lumo-hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 860px; width: 100%; margin-top: 10px; text-align: left; }
+.lumo-hero-grid .lumo-card { padding: 16px 18px; }
+.lumo-hero-grid code { color: var(--lumo-accent); }
+.lumo-hero-foot { color: var(--lumo-text-3); font-size: 12px; letter-spacing: .01em; }
+
+@media (max-width: 760px) {
+  .lumo-hero-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------- error overlay */
+.lumo-errors {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2147483400;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(600px, calc(100vw - 28px));
+}
+.lumo-error {
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--lumo-text);
+  background: color-mix(in srgb, #2a1013 90%, transparent);
+  border: 1px solid color-mix(in srgb, #e5484d 42%, transparent);
+  border-left: 3px solid #e5484d;
+  border-radius: var(--lumo-radius-sm);
+  box-shadow: var(--lumo-shadow);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+.lumo-error-py { border-left-color: #f0b429; }
+.lumo-error-head {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  color: #ff9ea2;
+  margin-bottom: 4px;
+}
+.lumo-error-py .lumo-error-head { color: #f7cf6a; }
+.lumo-error-msg { word-break: break-word; }
+.lumo-error-trace {
+  margin: 8px 0 0;
+  max-height: 190px;
+  overflow: auto;
+  font: 11px/1.55 var(--lumo-mono);
+  color: var(--lumo-text-2);
+  white-space: pre-wrap;
+}
+.lumo-error-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 9px; }
+
+/* --------------------------------------------------------------- drop zone */
+.lumo-drop { position: relative; }
+.lumo-drop-hot {
+  outline: 2px dashed color-mix(in srgb, var(--lumo-accent) 60%, transparent);
+  outline-offset: -6px;
+  border-radius: var(--lumo-radius-sm);
+}
+
+/* ------------------------------------------------------------------ slot text
+   Port of Arc UI's SlotText (MIT). One reel per character; the strip scrolls
+   and the slot width springs to the new glyph so the word never pops. */
+.lumo-slot-text {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.lumo-slot-reels,
+lumo-reels {
+  display: inline-flex;
+  height: 1.15em;
+  align-items: flex-start;
+}
+.lumo-slot,
+lumo-reel {
+  position: relative;
+  display: inline-block;
+  height: 1.15em;
+  flex: none;
+  overflow: visible;
+}
+/* Absolutely positioned so its width is always the glyph's intrinsic width,
+   never clamped by the reel's own (animated, often zero) width. */
+.lumo-slot-sizer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+/* The window reaches past the line so glyphs fade instead of being cut. */
+.lumo-slot-window {
+  position: absolute;
+  inset: -.22em -.08em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 .24em, #000 calc(100% - .24em), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 .24em, #000 calc(100% - .24em), transparent);
+}
+.lumo-slot-strip {
+  position: absolute;
+  top: calc(.22em - .225em);
+  right: .08em;
+  left: .08em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+.lumo-slot-cell {
+  display: block;
+  height: 1.6em;
+  padding-top: .225em;
+  box-sizing: border-box;
+  line-height: 1.15;
+  white-space: pre;
+}
+.lumo-slot-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Metric block: label above a big spinning number. */
+.lumo-stat { display: flex; flex-direction: column; gap: 4px; }
+.lumo-stat .lumo-h1 { display: flex; align-items: baseline; gap: 5px; }
+
+/* ---------------------------------------------------------------- utility */
+.lumo-gap-2 { gap: 4px; } .lumo-gap-4 { gap: 8px; } .lumo-gap-6 { gap: 16px; }
+.lumo-mt { margin-top: calc(14px * var(--lumo-scale)); }
+.lumo-pill { border-radius: 99px; }
+.lumo-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lumo-mono { font-family: var(--lumo-mono); }
+.lumo-hide { display: none !important; }
+.lumo-blur { backdrop-filter: blur(20px) saturate(150%); }
+
+/* View-transition tuning so route changes feel like native page slides. */
+::view-transition-old(root) { animation: lumo-vt-out 220ms var(--lumo-ease) both; }
+::view-transition-new(root) { animation: lumo-vt-in 300ms var(--lumo-ease) both; }
+@keyframes lumo-vt-out { to { opacity: 0; transform: translate3d(0, -6px, 0) scale(.995); } }
+@keyframes lumo-vt-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.998); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
