@@ -69,6 +69,19 @@ on("#btn-launch", "click", () => {
   }, 480);
 });
 
+/* API Key：输入后点保存（留空保存 = 清除） */
+function saveKey() {
+  const input = $("#key-input");
+  if (!input) return;
+  call("set_api_key", input.value.trim());
+  input.value = "";
+  input.blur();
+}
+on("#btn-key-save", "click", saveKey);
+on("#key-input", "keydown", e => {
+  if (e.key === "Enter") saveKey();
+});
+
 on("#btn-scan", "click", () => call("scan"));
 on("#btn-rebind", "click", () => call("rebind"));
 on("#btn-all-start", "click", () => call("start_all"));
@@ -259,6 +272,12 @@ function renderSettings(snap) {
   if (mute) mute.setAttribute("aria-pressed", String(!!s.mute));
   const auto = $("#sw-auto");
   if (auto) auto.setAttribute("aria-pressed", String(!s.auto));
+
+  const keyState = $("#key-state");
+  if (keyState) {
+    keyState.textContent = s.keySet ? ("已配置 " + (s.keyHint || "")) : "未配置";
+    keyState.style.color = s.keySet ? "" : "";
+  }
 
   const kv = { "set-model": s.model, "set-route": s.route, "set-slice": s.slice };
   Object.entries(kv).forEach(([id, val]) => {

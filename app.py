@@ -52,7 +52,7 @@ ACCENTS = ["#7c9cff", "#6ee7b7", "#f0abfc", "#fbbf24", "#56c8f5", "#fb7185"]
 
 CFG_DIR = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "CourseFlow")
 CFG_FILE = os.path.join(CFG_DIR, "config.json")
-_cfg = {"theme": "dark"}
+_cfg = {"theme": "dark", "api_key": ""}
 _accent = {"v": ACCENTS[0]}
 _anim = {"v": True}
 
@@ -70,6 +70,16 @@ def load_cfg() -> None:
             _cfg.update({k: v for k, v in data.items() if k in _cfg})
     except Exception:
         pass
+
+
+def _mask_key(key: str) -> str:
+    """只回显头尾，完整 key 不出现在界面上。"""
+    k = (key or "").strip()
+    if not k:
+        return ""
+    if len(k) <= 12:
+        return k[:3] + "***"
+    return k[:6] + "…" + k[-4:]
 
 
 def save_cfg() -> None:
@@ -308,6 +318,8 @@ def snapshot() -> dict:
             "accent": _accent["v"],
             "anim": _anim["v"],
             "theme": _cfg["theme"],
+            "keySet": bool(SW.API_KEY),
+            "keyHint": _mask_key(SW.API_KEY),
         },
         "history": HIST[-60:],
         "jumps": JUMPS[-30:],
@@ -474,6 +486,22 @@ def set_accent(color: str) -> dict:
 
 
 @app.expose
+def set_api_key(key: str) -> dict:
+    """保存 DeepSeek API Key：写进本地配置，并立刻生效（不用重启）。"""
+    k = (key or "").strip()
+    if k and not k.startswith("sk-"):
+        app.toast("Key 一般以 sk- 开头，已照常保存", "info")
+    _cfg["api_key"] = k
+    save_cfg()
+    SW.API_KEY = k
+    if k:
+        app.toast("已保存 API Key：" + _mask_key(k), "success")
+    else:
+        app.toast("已清除 API Key", "info")
+    return snapshot()
+
+
+@app.expose
 def set_theme(theme: str) -> dict:
     if theme in ("dark", "light"):
         _cfg["theme"] = theme
@@ -514,6 +542,8 @@ app.every(400, tick)
 @app.on("ready")
 def _ready() -> None:
     load_cfg()
+    if _cfg.get("api_key"):
+        SW.API_KEY = _cfg["api_key"]
     rescan()
     if "--shot" not in sys.argv:          # 截图模式不启动扫描，免得顺手拉起浏览器
         threading.Thread(target=watcher, daemon=True).start()

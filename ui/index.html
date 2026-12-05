@@ -185,6 +185,14 @@
 
         <section class="glass-card set-card wide">
           <h3>运行</h3>
+          <div class="row">
+            <div class="row-k"><b>DeepSeek API Key</b><span id="key-state">未配置</span></div>
+            <div class="key-ctl">
+              <input class="key-input" id="key-input" type="password" placeholder="sk-…"
+                     autocomplete="off" spellcheck="false">
+              <button class="btn btn-ghost" id="btn-key-save">保存</button>
+            </div>
+          </div>
           <div class="grid-2">
             <div class="kv"><span>模型</span><b id="set-model">deepseek-flash</b></div>
             <div class="kv"><span>线路</span><b id="set-route">公网2 → 公网1</b></div>

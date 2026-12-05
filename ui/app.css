@@ -540,3 +540,16 @@ html.light .nav-glow {
               0 10px 24px -16px rgba(60,90,180,.8);
 }
 html.no-anim .nav-glow { transition: none; }
+
+/* API Key 输入 */
+.key-ctl { display: flex; align-items: center; gap: 8px; }
+.key-input {
+  width: 300px; height: 34px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.05);
+  color: var(--text); font: 13px var(--mono); letter-spacing: .02em;
+  transition: border-color .18s ease, background .18s ease;
+}
+.key-input::placeholder { color: var(--dim); }
+.key-input:focus { outline: none; border-color: rgba(124,156,255,.55); background: rgba(124,156,255,.08); }
+html.light .key-input { background: rgba(20,30,60,.05); }
+html.light .key-input:focus { background: rgba(124,156,255,.10); }

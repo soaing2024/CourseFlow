@@ -28,7 +28,7 @@
 - **自动答章节测验**：单选 / 多选 / 判断 / **填空** / **简答** 全部支持
 - **自动提交**：答完自动点提交，成功即进入下一节
 - 超星用自定义字体做字符混淆（DOM 里是「懝懛交懠」这种字），
-  所以整页截图交给 **DeepSeek 视觉模型**识别——只有渲染出来的画面才是真题目，这条路绕不开也不用绕
+  所以整页截图交给 **DeepSeek 视觉模型**识别——只有渲染出来的画面才是真题目
 
 ![主控台](docs/console.png)
 
@@ -87,21 +87,30 @@ python make_installer.py   # → dist/CourseFlow-Setup.exe（可选）
 ## 配置 DeepSeek API Key（自动做题需要）
 
 自动做题调用 **DeepSeek 视觉模型**（默认 `deepseek-flash`，接口 `https://api.deepseek.com`）。
-二选一：
+Key 在 [platform.deepseek.com](https://platform.deepseek.com) 申请，按量计费，一次做题通常几分钱。
 
-**环境变量**（推荐）
+### 推荐：直接填在软件里
+
+打开 **设置 → 运行 → DeepSeek API Key**，粘贴 `sk-` 开头的 Key，点「保存」或按回车：
+
+- **立即生效**，不用重启
+- 保存在 `%LOCALAPPDATA%\CourseFlow\config.json`
+- 界面上只回显掩码（如 `sk-abc…1234`），完整 Key 不会再显示出来
+- 输入框留空再点保存 = 清除 Key
+
+另外两种方式（优先级：环境变量 > 软件内保存 > 本地文件）：
+
+**环境变量**
 
 ```bash
 set DEEPSEEK_API_KEY=sk-xxxxxxxx
 ```
 
-**本地文件**：在程序目录新建 `_local_key.py`
+**本地文件**：程序目录下新建 `_local_key.py`
 
 ```python
 API_KEY = "sk-xxxxxxxx"
 ```
-
-Key 在 [platform.deepseek.com](https://platform.deepseek.com) 申请，按量计费，一次做题通常只要几分钱。
 
 没配 Key 也能**自动刷课**（播放 + 跳节照常），只是跳过自动做题并在日志里提示一次。
 
