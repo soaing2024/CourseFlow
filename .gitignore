@@ -26,3 +26,6 @@ docs/_test.png
 .DS_Store
 Thumbs.db
 desktop.ini
+# 安装包中间产物
+installer/payload/
+installer/*.sed
